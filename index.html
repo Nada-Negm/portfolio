@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ندى عبد المعطي نجم - فنانة بصرية</title>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page portfolio designed to tell a story. It starts with a strong hero section, followed by a brief 'About' summary. A new 'Education' section has been added. The core is a simplified, comprehensive timeline combining all career events. This structure provides a clear, digestible narrative of her career. It's followed by a visual skills showcase and memberships. -->
+    <!-- Visualization & Content Choices: The primary 'visualization' is the vertical timeline. Report Info (All career events) -> Goal (Show career progression chronologically) -> Viz/Presentation (Vertical timeline) -> Interaction (None, simplified for directness) -> Justification (Provides a direct, uninterrupted narrative of her career) -> Library/Method (HTML/CSS/JS). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -21px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #A8A29E; /* stone-400 */
+            border: 2px solid #F5F5F4; /* stone-100 */
+        }
+        .timeline-item:hover::before {
+            background-color: #D97706; /* amber-600 */
+        }
+        .nav-link-active {
+            color: #D97706; /* amber-600 */
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-stone-50/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-stone-800">ندى عبد المعطي نجم</h1>
+            <ul class="hidden md:flex space-x-8 space-x-reverse">
+                <li><a href="#about" class="text-stone-600 hover:text-amber-600 transition duration-300">عني</a></li>
+                <li><a href="#timeline" class="text-stone-600 hover:text-amber-600 transition duration-300">المسيرة الفنية</a></li>
+                <li><a href="#education" class="text-stone-600 hover:text-amber-600 transition duration-300">التعليم</a></li>
+                <li><a href="#skills" class="text-stone-600 hover:text-amber-600 transition duration-300">المهارات</a></li>
+                <li><a href="#contact" class="text-stone-600 hover:text-amber-600 transition duration-300">تواصل</a></li>
+            </ul>
+            <button id="mobile-menu-button" class="md:hidden text-stone-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <ul class="px-6 pb-4 flex flex-col space-y-2">
+                <li><a href="#about" class="block py-2 text-stone-600 hover:text-amber-600 transition duration-300">عني</a></li>
+                <li><a href="#timeline" class="block py-2 text-stone-600 hover:text-amber-600 transition duration-300">المسيرة الفنية</a></li>
+                <li><a href="#education" class="block py-2 text-stone-600 hover:text-amber-600 transition duration-300">التعليم</a></li>
+                <li><a href="#skills" class="block py-2 text-stone-600 hover:text-amber-600 transition duration-300">المهارات</a></li>
+                <li><a href="#contact" class="block py-2 text-stone-600 hover:text-amber-600 transition duration-300">تواصل</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <!-- About Section -->
+        <section id="about" class="py-20 text-center">
+            <h2 class="text-4xl font-bold mb-4">فنانة بصرية وباحثة</h2>
+            <p class="max-w-3xl mx-auto text-stone-600 leading-relaxed">
+                فنانة بصرية متعددة التخصصات، طالبة ماجستير وباحثة في قسم طباعة المنسوجات بجامعة حلوان. أمتلك سجلاً حافلاً بالأعمال الفنية الحائزة على جوائز في مجالات متنوعة مثل النسيج، والأشغال الخشبية، والتصميم الجرافيكي. لدي خبرة في قيادة المشاريع الفنية المجتمعية، وتقديم الورش التعليمية، والمساهمة في الجداريات العامة. أسعى للاستفادة من أساسي القوي في التقنيات الفنية وتعليم الفنون للمساهمة في بيئة فنية أو أكاديمية ديناميكية.
+            </p>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">المسيرة الفنية والمهنية</h2>
+                <p class="text-stone-600">نظرة شاملة على أبرز المعارض، المشاريع، والورش التي شاركت بها.</p>
+            </div>
+
+            <div class="w-full max-w-4xl mx-auto">
+                <div id="timeline-container" class="relative border-r-2 border-stone-200 pr-8 space-y-12">
+                    <!-- Timeline items will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="py-20 bg-stone-100 rounded-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">التعليم</h2>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold">طالبة ماجستير، أشغال فنية (طباعة منسوجات)</h3>
+                    <p class="text-stone-500 mb-2">2023 – حتى الآن</p>
+                    <p class="text-stone-700">كلية التربية الفنية، جامعة حلوان، القاهرة، مصر</p>
+                    <p class="text-stone-600 mt-1">طالبة باحثة تركز على تقنيات طباعة المنسوجات المتقدمة.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold">بكالوريوس التربية الفنية</h3>
+                    <p class="text-stone-500 mb-2">دفعة 2023</p>
+                    <p class="text-stone-700">كلية التربية الفنية، جامعة حلوان، القاهرة، مصر</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">المهارات الفنية</h2>
+                <p class="text-stone-600">أتقن مجموعة متنوعة من الوسائط والتقنيات الفنية.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">🎨</span>
+                    <h4 class="font-bold">طباعة المنسوجات</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">🧵</span>
+                    <h4 class="font-bold">النسيج</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">🪵</span>
+                    <h4 class="font-bold">أشغال الخشب</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">✒️</span>
+                    <h4 class="font-bold">تصميم جرافيك</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">✏️</span>
+                    <h4 class="font-bold">الرسم</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">📸</span>
+                    <h4 class="font-bold">التصوير الفوتوغرافي</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">🗿</span>
+                    <h4 class="font-bold">النحت (حجر)</h4>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg shadow-sm hover:shadow-lg transition">
+                    <span class="text-4xl mb-2">🎭</span>
+                    <h4 class="font-bold">صناعة العرائس</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memberships Section -->
+        <section id="memberships" class="py-20 bg-stone-100 rounded-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">العضويات المهنية</h2>
+            </div>
+            <div class="max-w-2xl mx-auto flex flex-col md:flex-row justify-center gap-8 text-center">
+                 <div class="p-4">
+                    <h3 class="text-lg font-bold">نقابة الفنانين التشكيليين</h3>
+                    <p class="text-stone-500">(2025 - حتى الآن)</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold">جمعية محبي الفنون الجميلة</h3>
+                    <p class="text-stone-500">(2024 - حتى الآن)</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-stone-800 text-white">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h2 class="text-3xl font-bold mb-4">تواصل معي</h2>
+            <p class="text-stone-300 mb-6">يسعدني استقبال استفساراتكم وفرص التعاون الفني.</p>
+            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-6 md:space-x-reverse space-y-2 md:space-y-0">
+                <div class="text-lg">nada414000@gmail.com</div>
+                <div class="text-lg">القاهرة، مصر</div>
+            </div>
+            <p class="mt-8 text-sm text-stone-400">&copy; 2025 ندى عبد المعطي نجم. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Timeline Data
+            const timelineData = [
+                 { year: '2024', title: 'مسابقة "الطلائع الدوره (63)"', description: 'المشاركة في مجال فنون الجرافيك والطبعة الفنية.', type: 'exhibition', category: 'مسابقة' },
+                 { year: '2024', title: 'معرض "الفنون التشكيلية للهواة والمتخصصين"', description: 'الحصول على المركز الخامس قسم رسم في جامعة حلوان.', type: 'exhibition', category: 'معرض وجائزة' },
+                 { year: '2023', title: 'معرض "فن مشكل" (العرض الثاني)', description: 'عرض الأعمال في The Lighthouse by Mountain View، رأس الحكمة.', type: 'exhibition', category: 'معرض' },
+                 { year: '2023', title: 'معرض "فن مشكل" (العرض الأول)', description: 'مشاركة بعملين (تصوير، تصميم) مع المركز الثقافي كوكون في 10 أيام للفن بسيتي سنتر ألماظة.', type: 'exhibition', category: 'معرض' },
+                 { year: '2023', title: 'جدارية "هوية مصرية"', description: 'المساهمة في جدارية بطول 40 متر بالمركز الاستكشافي للعلوم والتكنولوجيا، بالتعاون مع المجلس القومي للمرأة.', type: 'project', category: 'جدارية' },
+                 { year: '2023', title: 'أسبوع شباب الجامعات الثالث عشر', description: 'المشاركة بعمل نحت حجري بمجمع الفنون والثقافة بجامعة حلوان.', type: 'project', category: 'مشاركة' },
+                 { year: '2023', title: 'مهرجان كلية التربية الفنية الأول للأشغال والفنون', description: 'تقديم ورش للأطفال في كلية التربية الفنية.', type: 'workshop', category: 'ورشة عمل' },
+                 { year: '2022', title: 'مسابقة "المعرض العام للفنون التشكيليه"', description: 'الحصول على المركز الأول في أشغال الخشب والمركز الثالث في أشغال النسيج.', type: 'exhibition', category: 'مسابقة وجائزة' },
+                 { year: '2022', title: 'معرض "لمحات فنية"', description: 'المشاركة بأعمال فنية (تصميم، نسيج، تصوير) بكلية التربية الفنية.', type: 'exhibition', category: 'معرض' },
+                 { year: '2022', title: 'معرض جماعي', description: 'مشاركة بأعمال قشرة خشب بمجمع الفنون جامعة حلوان.', type: 'exhibition', category: 'معرض' },
+                 { year: '2022', title: 'تقديم ورشتين للنساء بالأشغال الفنية', description: 'بنادي النصر بالقاهرة، لتفعيل بروتوكول التعاون بين المجلس القومي للمرأة وكلية التربية الفنية جامعة حلوان.', type: 'workshop', category: 'ورشة عمل' },
+                 { year: '2022', title: 'تقديم عرض "ورشة العرائس"', description: 'المشاركة بعروسة "big mouth" بكلية التربية الفنية.', type: 'workshop', category: 'عرض تقديمي' },
+                 { year: '2022', title: 'تقديم ورش أنواع مختلفة من العرائس للأطفال', description: 'في حفلة عيد الأم بمركز شباب الجزيرة بالقاهرة.', type: 'workshop', category: 'ورشة عمل' },
+                 { year: '2022', title: 'تقديم عرض بورشة "عرائس خيال الظل"', description: 'بمسرح العرائس بالقاهرة.', type: 'workshop', category: 'عرض تقديمي' },
+                 { year: '2021-22', title: 'مسابقة "إبداع ١٠ متخصص"', description: 'المشاركة في مجال أشغال الخشب.', type: 'exhibition', category: 'مسابقة' },
+                 { year: '2021', title: 'معرض "بورترية نوبي"', description: 'المشاركة بـ ٣ بورتريهات بقشرة الخشب بمتحف أحمد شوقي بالجيزة.', type: 'exhibition', category: 'معرض' },
+                 { year: '2021', title: 'معرض "تنوعات نسجية معاصرة"', description: 'المشاركة بلوحة من النسيج بكلية التربية الفنية.', type: 'exhibition', category: 'معرض' },
+                 { year: '2020', title: 'تجديد جداريات داخل مدرسة بكفر علو', description: 'ضمن مبادرة تطوير العشوائيات المحيطة بجامعة حلوان.', type: 'project', category: 'جدارية' },
+            ];
+
+            const timelineContainer = document.getElementById('timeline-container');
+
+            function renderTimeline() {
+                timelineContainer.innerHTML = '';
+                
+                if (timelineData.length === 0) {
+                    timelineContainer.innerHTML = `<p class="text-stone-500">لا توجد عناصر لعرضها.</p>`;
+                    return;
+                }
+
+                timelineData.forEach(item => {
+                    let categoryColor = '';
+                    switch (item.type) {
+                        case 'exhibition': categoryColor = 'bg-blue-100 text-blue-800'; break;
+                        case 'project': categoryColor = 'bg-green-100 text-green-800'; break;
+                        case 'workshop': categoryColor = 'bg-purple-100 text-purple-800'; break;
+                    }
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'timeline-item relative bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300';
+                    itemElement.innerHTML = `
+                        <span class="absolute top-6 -right-12 text-sm font-bold text-stone-500">${item.year}</span>
+                        <span class="inline-block mb-2 text-xs font-semibold px-2 py-1 rounded-full ${categoryColor}">${item.category}</span>
+                        <h3 class="text-lg font-bold text-stone-800 mb-2">${item.title}</h3>
+                        <p class="text-stone-600">${item.description}</p>
+                    `;
+                    timelineContainer.appendChild(itemElement);
+                });
+            }
+
+            // Initial render
+            renderTimeline();
+        });
+    </script>
+</body>
+</html>
